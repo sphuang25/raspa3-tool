@@ -2,15 +2,20 @@
 # includes atoms in cif file, and contents from pseudo_atoms.def in RASPA2 settings
 import re
 import json
-from pacman_charge import clear_charge_and_pacman
+from .pacman_charge import clear_charge_and_pacman
+from importlib.resources import files
 import os
 import shutil
 
-with open("data/atomic_weights_IUPAC.json", "r") as f:
-    atomic_weights = json.load(f)
+def load_package_json(*path_parts):
+    path = files("raspa3_tool").joinpath("data", *path_parts)
+    return json.loads(path.read_text(encoding="utf-8"))
 
+atomic_weights = load_package_json(
+    "atomic_weights", "atomic_weights_IUPAC.json"
+)
 
-def create_files_for_simulations(cif_file_name, gases, simulation_dir, MOF_force_field = "UFF4MOF", grid_interpolation = False, pacman_path_from = None):
+def create_files_for_simulations(cif_file_name, gases, simulation_dir, MOF_force_field = "UFF4MOF", cutoff = 12.8, grid_interpolation = False, pacman_path_from = None):
     """
     given a cif file, and gases as absorbants
     generate the files needed for GCMC simulation in RASPA3
@@ -33,7 +38,7 @@ def create_files_for_simulations(cif_file_name, gases, simulation_dir, MOF_force
         clear_charge_and_pacman(cif_file_name, simulation_dir)
 
     # 2. force_field
-    generate_force_field(pacman_filename, simulation_dir, gases, MOF_force_field, grid_interpolation)
+    generate_force_field(pacman_filename, simulation_dir, gases, MOF_force_field, cutoff, grid_interpolation)
 
     # 3. absorbates json files
     truncate_gas_json_files(simulation_dir, gases)
@@ -147,9 +152,8 @@ def generate_force_field(cif_file_name, output_dir, gases, MOF_force_field, cuto
     if grid_interpolation:
         gas_atom_with_LJ = []
         for gas in gases:
-                with open(f"data/absorbates/{gas}.json", "r") as f:
-                    gas_data = json.load(f)
-                    gas_atom_with_LJ.extend(list(map(lambda x:x["name"], gas_data["selfInteractions"]))[:])
+                gas_data = load_package_json("absorbates", f"{gas}.json")
+                gas_atom_with_LJ.extend(list(map(lambda x:x["name"], gas_data["selfInteractions"]))[:])
 
         default_grid_information = {
             "UseInterpolationGrids": list(set(gas_atom_with_LJ[:])),
@@ -168,17 +172,15 @@ def generate_force_field(cif_file_name, output_dir, gases, MOF_force_field, cuto
     cif_atom_infos = parse_cif_file(cif_file_name)
     full_pseudoAtoms_list = generate_pseudoatoms_cifs(cif_atom_infos)
     for gas in gases:
-        with open(f"data/absorbates/{gas}.json", "r") as f:
-            gas_data = json.load(f)
-            full_pseudoAtoms_list.extend(gas_data["charges"])
+        gas_data = load_package_json("absorbates", f"{gas}.json")
+        full_pseudoAtoms_list.extend(gas_data["charges"])
     force_field_dict["PseudoAtoms"] = full_pseudoAtoms_list
 
     # interactions (cifs, gases)
     full_selfInteractions_list = generate_selfInteractions_cifs(list(cif_atom_infos.keys()), MOF_force_field)
     for gas in gases:
-        with open(f"data/absorbates/{gas}.json", "r") as f:
-            gas_data = json.load(f)
-            full_selfInteractions_list.extend(gas_data["selfInteractions"])
+        gas_data = load_package_json("absorbates", f"{gas}.json")
+        full_selfInteractions_list.extend(gas_data["selfInteractions"])
     force_field_dict["selfInteractions"] = full_selfInteractions_list
 
     # write the curated dictionary to force_field.json
@@ -204,8 +206,9 @@ def generate_pseudoatoms_cifs(atom_name_and_charge_list: dict):
 def generate_selfInteractions_cifs(atom_list: list, MOF_force_field: str):
     selfInteractions_data = []
 
-    with open(f"data/force_field/{MOF_force_field}.json", "r") as f:
-        force_field_LJ_params = json.load(f)
+    force_field_LJ_params = load_package_json(
+        "force_field", f"{MOF_force_field}.json"
+    )
 
     for atom_name in atom_list:
         element_symbol = re.match(r"[A-Z][a-z]?", atom_name).group()
@@ -218,9 +221,8 @@ def generate_selfInteractions_cifs(atom_list: list, MOF_force_field: str):
 
 def truncate_gas_json_files(dir, gases):
     for gas in gases:
-        with open(f"data/absorbates/{gas}.json", "r") as f:
-            gas_data = json.load(f)
-            truncated_gas_data = {k:gas_data[k] for k in  ["CriticalTemperature", "CriticalPressure", "AcentricFactor", "pseudoAtoms"]}
+        gas_data = load_package_json("absorbates", f"{gas}.json")
+        truncated_gas_data = {k:gas_data[k] for k in  ["CriticalTemperature", "CriticalPressure", "AcentricFactor", "pseudoAtoms"]}
         gas_name = gas.split("_")[0]
         with open(f"{dir}/{gas_name}.json", "w") as g:
             json.dump(truncated_gas_data, g, indent=2, ensure_ascii=False)
