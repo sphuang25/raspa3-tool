@@ -1,0 +1,39 @@
+{
+    "CriticalTemperature": 304.1282,
+    "CriticalPressure": 7377300,
+    "AcentricFactor": 0.22394,
+    "pseudoAtoms": 
+            [
+                ["C_co2", [0.0, 0.0, 0]],
+                ["O_co2", [0.0,  0.0, 1.16]],
+                ["O_co2", [0.0,  0.0, -1.16]]
+            ],
+    "charges":
+            [{"name": "O_co2",
+            "framework": false,
+            "print_to_output": true,
+            "element": "O",
+            "print_as": "O",
+            "mass": 15.9994,
+            "charge": -0.35},
+
+            {"name": "C_co2",
+            "framework": false,
+            "print_to_output": true,
+            "element": "C",
+            "print_as": "C",
+            "mass": 12.00,
+            "charge": 0.70}
+            ],
+    "selfInteractions":
+            [{"name": "O_co2",
+            "type": "lennard-jones",
+            "parameters":[27.0, 2.80],
+            "source": "TraPPE, Potoff, J. J.; Siepmann, J. I. AIChE J. 2001, 47, 1676-1682."},
+
+            {"name": "C_co2",
+            "type": "lennard-jones",
+            "parameters": [79.0, 3.05],
+            "source": "TraPPE, Potoff, J. J.; Siepmann, J. I. AIChE J. 2001, 47, 1676-1682."}
+    ]
+} 

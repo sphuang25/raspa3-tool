@@ -1,0 +1,1 @@
+This contains helper functions for RASPA3 package, including pacman charge calculation, simulation file generation, and output file extraction.

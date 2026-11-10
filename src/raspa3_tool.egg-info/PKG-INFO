@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: raspa3-tool
+Version: 0.1.0
+Summary: Python tools for computational chemistry
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: numpy
+
+This contains helper functions for RASPA3 package, including pacman charge calculation, simulation file generation, and output file extraction.

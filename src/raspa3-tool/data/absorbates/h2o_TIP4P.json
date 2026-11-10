@@ -1,0 +1,43 @@
+{
+    "CriticalTemperature": 647.096,
+    "CriticalPressure": 22064000,
+    "AcentricFactor": 0.344,
+    "pseudoAtoms": 
+            [
+                ["H_h2o", [-0.75695032726366118157 , 0.0,           -0.58588227661829499395]],
+                ["H_h2o", [0.75695032726366118157,   0.0,           -0.58588227661829499395]],
+                ["O_h2o", [0.0,                      0.0,           0.0]],
+                ["L_h2o",  [0.0,                      0.0,           -0.1546]]
+            ],
+    "charges":
+            [{"name": "O_h2o",
+            "framework": false,
+            "print_to_output": true,
+            "element": "O",
+            "print_as": "O",
+            "mass": 15.9994,
+            "charge": 0},
+
+            {"name": "H_h2o",
+            "framework": false,
+            "print_to_output": true,
+            "element": "H",
+            "print_as": "H",
+            "mass": 1.008,
+            "charge": 0.5564},
+
+            {"name": "L_h2o",
+            "framework": false,
+            "print_to_output": true,
+            "element": "-",
+            "print_as": "L",
+            "mass": 0,
+            "charge": -1.1128}
+            ],
+    "selfInteractions":
+            [{"name": "O_h2o",
+            "type": "lennard-jones",
+            "parameters":[93.2,  3.1589],
+            "source": "TIP4P/2005, Abascal, J. L. F.; Vega, C. J. Chem. Phys. 2005, 123, 234505."}
+    ]
+} 

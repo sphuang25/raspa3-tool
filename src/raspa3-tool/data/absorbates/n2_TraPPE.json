@@ -1,0 +1,36 @@
+{
+    "CriticalTemperature": 126.192,
+    "CriticalPressure": 3395800,
+    "AcentricFactor": 0.0372,
+    "pseudoAtoms": 
+            [
+                ["N_n2", [0.0, 0.0, 0.55]],
+                ["M_n2", [0.0,  0.0, 0.0]],
+                ["N_n2", [0.0,  0.0, -0.55]]
+            ],
+    "charges":
+            [{"name": "N_n2",
+            "framework": false,
+            "print_to_output": true,
+            "element": "N",
+            "print_as": "N",
+            "mass": 14.006855,
+            "charge": -0.482},
+
+            {"name": "M_n2",
+            "framework": false,
+            "print_to_output": true,
+            "element": "-",
+            "print_as": "M",
+            "mass": 0,
+            "charge": 0.964}
+            ],
+    "selfInteractions":
+            [{"name": "N_n2",
+            "type": "lennard-jones",
+            "parameters":[36.0, 3.310],
+            "source": "TraPPE, Potoff, J. J.; Siepmann, J. I. AIChE J. 2001, 47, 1676-1682."}
+
+
+    ]
+} 
