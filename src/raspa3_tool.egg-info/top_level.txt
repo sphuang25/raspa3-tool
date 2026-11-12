@@ -1,1 +1,1 @@
-raspa3-tool
+raspa3_tool

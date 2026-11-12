@@ -1,3 +1,3 @@
 from .generate_simulation_input import generate_simulation
-from .prepare_force_field import create_files_for_simulations
+from .prepare_force_field import prepare_files_for_simulations
 from .prepare_and_run_jobscript import single_simulation_job

@@ -15,7 +15,7 @@ atomic_weights = load_package_json(
     "atomic_weights", "atomic_weights_IUPAC.json"
 )
 
-def create_files_for_simulations(cif_file_name, gases, simulation_dir, MOF_force_field = "UFF4MOF", cutoff = 12.8, grid_interpolation = False, pacman_path_from = None):
+def prepare_files_for_simulations(cif_file_name, gases, simulation_dir, MOF_force_field = "UFF4MOF", cutoff = 12.8, grid_interpolation = False, pacman_path_from = None, grid_information = None):
     """
     given a cif file, and gases as absorbants
     generate the files needed for GCMC simulation in RASPA3
@@ -38,7 +38,7 @@ def create_files_for_simulations(cif_file_name, gases, simulation_dir, MOF_force
         clear_charge_and_pacman(cif_file_name, simulation_dir)
 
     # 2. force_field
-    generate_force_field(pacman_filename, simulation_dir, gases, MOF_force_field, cutoff, grid_interpolation)
+    generate_force_field(pacman_filename, simulation_dir, gases, MOF_force_field, cutoff, grid_interpolation, grid_information)
 
     # 3. absorbates json files
     truncate_gas_json_files(simulation_dir, gases)

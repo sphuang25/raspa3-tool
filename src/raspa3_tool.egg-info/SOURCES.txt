@@ -1,11 +1,11 @@
 README.md
 pyproject.toml
-src/raspa3-tool/__init__.py
-src/raspa3-tool/generate_simulation_input.py
-src/raspa3-tool/pacman_charge.py
-src/raspa3-tool/prepare_and_run_jobscript.py
-src/raspa3-tool/prepare_force_field.py
-src/raspa3-tool/run_RASPA3.py
+src/raspa3_tool/__init__.py
+src/raspa3_tool/generate_simulation_input.py
+src/raspa3_tool/pacman_charge.py
+src/raspa3_tool/prepare_and_run_jobscript.py
+src/raspa3_tool/prepare_force_field.py
+src/raspa3_tool/run_RASPA3.py
 src/raspa3_tool.egg-info/PKG-INFO
 src/raspa3_tool.egg-info/SOURCES.txt
 src/raspa3_tool.egg-info/dependency_links.txt
