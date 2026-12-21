@@ -1,0 +1,54 @@
+{
+  "CriticalTemperature": 324.68,
+  "CriticalPressure": 8256000,
+  "AcentricFactor": 0.13,
+  "pseudoAtoms": [
+    [
+      "Cl_hcl",
+      [
+        0.0,
+        0.0,
+        -0.0378
+      ]
+    ],
+    [
+      "H_hcl",
+      [
+        0.0,
+        0.0,
+        1.2422
+      ]
+    ]
+  ],
+  "charges": [
+    {
+      "name": "Cl_hcl",
+      "framework": false,
+      "print_to_output": false,
+      "element": "Cl",
+      "print_as": "Cl",
+      "mass": 35.4515,
+      "charge": -0.438
+    },
+    {
+      "name": "H_hcl",
+      "framework": false,
+      "print_to_output": true,
+      "element": "H",
+      "print_as": "H",
+      "mass": 1.007975,
+      "charge": 0.438
+    }
+  ],
+  "selfInteractions": [
+    {
+      "name": "Cl_hcl",
+      "type": "lennard-jones",
+      "parameters": [
+        179.00,
+        3.520
+      ],
+      "source": "Huang, Y.-L.; Heilig, M.; Hasse, H.; Vrabec, J. AIChE J. 2011, 57, 1043-1060."
+    }
+  ]
+}
